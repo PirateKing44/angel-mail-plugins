@@ -1,7 +1,7 @@
 {
   "name": "angel-mail",
   "displayName": "Angel Mail",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Read, search, and triage your inbox and draft replies for review. Angel Mail Read Status can record recipient opens and link clicks. Send requests from the plugin must turn it off.",
   "icon": "assets/icon.png",
   "author": {
