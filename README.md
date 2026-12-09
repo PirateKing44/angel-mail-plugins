@@ -32,6 +32,18 @@ codex plugin add angel-mail@angel-mail
 
 Any app that takes a custom MCP connector (claude.ai, ChatGPT, Grok Bot, grok.com, Cursor) can also add `https://app.angelmail.io/mcp` directly and sign in.
 
+## Recipient privacy
+
+Angel Mail's Read Status feature uses an image and redirected links to record opens and link clicks in tracked emails. The plugin's skill instructs Claude to turn tracking off when it requests a send and to remind users to turn off Read Status before manually sending a draft. For previously tracked emails, the skill requires users to confirm that recipients were informed and agreed before Claude looks up read status. See the [Angel Mail privacy policy](https://angelmail.io/privacy).
+
+## Try it in Claude
+
+- Which unread emails from today need a reply? Summarize each one.
+- Find my latest conversation with Jordan about the proposal and summarize the open questions.
+- Draft a reply to Jordan asking for a revised delivery date. Save it in Angel Mail for review.
+
+For setup help, see the [Angel Mail docs](https://angelmail.io/docs) or email [Angel Mail support](mailto:angel@angelmail.io).
+
 ## Releasing
 
 Raise `version` in `plugins/angel-mail/.claude-plugin/plugin.json`, `plugin.json` and `.cursor-plugin/plugin.json` together, then check with `claude plugin validate plugins/angel-mail`.

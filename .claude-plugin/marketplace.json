@@ -3,6 +3,6 @@
   "owner": { "name": "Angel Mail", "email": "angel@angelmail.io", "url": "https://angelmail.io" },
   "metadata": { "description": "Angel Mail for Claude" },
   "plugins": [
-    { "name": "angel-mail", "source": "./plugins/angel-mail", "description": "Your Angel Mail inbox in your AI assistant: read, search and triage your email, and draft replies that wait in Angel Mail for you to review and send.", "category": "productivity" }
+    { "name": "angel-mail", "source": "./plugins/angel-mail", "description": "Read, search, and triage your inbox and draft replies for review. Angel Mail Read Status can record recipient opens and link clicks. Send requests from the plugin must turn it off.", "category": "productivity" }
   ]
 }

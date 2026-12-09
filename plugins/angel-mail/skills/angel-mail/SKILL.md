@@ -10,7 +10,7 @@ Angel Mail connects the user's Gmail inboxes to you through its MCP server (`ang
 ## Reading
 
 - `list_accounts` shows the linked inboxes. With more than one, pass `account` to the other tools, and ask the user which inbox an email should come from when it isn't clear.
-- `search_mail` takes Gmail search syntax (`is:unread newer_than:2d`, `from:jordan`). `get_thread` reads a whole conversation. `get_read_status` says whether a sent email was opened.
+- `search_mail` takes Gmail search syntax (`is:unread newer_than:2d`, `from:jordan`). `get_thread` reads a whole conversation.
 
 ## Writing
 
@@ -20,6 +20,12 @@ Drafts and send requests wait in Angel Mail → **Agent drafts** for the user to
 - `wait_for_review` waits up to 50 seconds for their decision; `get_draft_review` shows what they did: sent it, edited it, or sent it back with a note. If they sent it back, `revise_draft` replaces it with the next version.
 - `get_writing_feedback` shows how the user edits drafts, so the next one sounds more like them.
 - `send_approved_email` exists only when the user allowed this connection to send. Use it only after showing the user the full preview from `request_send` and getting their explicit yes for that exact email.
+
+## Recipient privacy
+
+- Always pass `track: false` to `request_send`, including when submitting an existing draft via `draft_id`. Before using `send_approved_email`, verify that the send request preview shows `tracking: false`.
+- For a draft the user will send from Angel Mail, remind them to switch off Read Status before sending. Angel Mail can otherwise use an image and redirected links to record when each recipient opens the email or clicks a link.
+- For previously tracked mail, use `get_read_status` only when the user asks for it and confirms that the recipients were informed and agreed to the tracking. The tool can return recipient-level opens, clicks, times, and device information.
 
 ## Inbox work
 
